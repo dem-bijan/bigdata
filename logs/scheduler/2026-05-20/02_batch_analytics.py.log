@@ -1290,3 +1290,94 @@ airflow.exceptions.AirflowException: Tried to create relationships between tasks
 [2026-05-20T22:01:17.143+0000] {logging_mixin.py:154} INFO - [2026-05-20T22:01:17.143+0000] {dag.py:2941} INFO - Sync 1 DAGs
 [2026-05-20T22:01:17.172+0000] {logging_mixin.py:154} INFO - [2026-05-20T22:01:17.171+0000] {dag.py:3722} INFO - Setting next_dagrun for batch_analytics to 2026-05-20T22:00:00+00:00, run_after=2026-05-20T23:00:00+00:00
 [2026-05-20T22:01:17.194+0000] {processor.py:179} INFO - Processing /opt/airflow/dags/02_batch_analytics.py took 0.098 seconds
+[2026-05-20T22:01:47.330+0000] {processor.py:157} INFO - Started process (PID=525) to work on /opt/airflow/dags/02_batch_analytics.py
+[2026-05-20T22:01:47.334+0000] {processor.py:829} INFO - Processing file /opt/airflow/dags/02_batch_analytics.py for tasks to queue
+[2026-05-20T22:01:47.337+0000] {logging_mixin.py:154} INFO - [2026-05-20T22:01:47.335+0000] {dagbag.py:536} INFO - Filling up the DagBag from /opt/airflow/dags/02_batch_analytics.py
+[2026-05-20T22:01:47.359+0000] {processor.py:839} INFO - DAG(s) dict_keys(['batch_analytics']) retrieved from /opt/airflow/dags/02_batch_analytics.py
+[2026-05-20T22:01:47.405+0000] {logging_mixin.py:154} INFO - [2026-05-20T22:01:47.405+0000] {dag.py:2941} INFO - Sync 1 DAGs
+[2026-05-20T22:01:47.452+0000] {logging_mixin.py:154} INFO - [2026-05-20T22:01:47.452+0000] {dag.py:3722} INFO - Setting next_dagrun for batch_analytics to 2026-05-20T22:00:00+00:00, run_after=2026-05-20T23:00:00+00:00
+[2026-05-20T22:01:47.484+0000] {processor.py:179} INFO - Processing /opt/airflow/dags/02_batch_analytics.py took 0.159 seconds
+[2026-05-20T22:02:17.597+0000] {processor.py:157} INFO - Started process (PID=535) to work on /opt/airflow/dags/02_batch_analytics.py
+[2026-05-20T22:02:17.598+0000] {processor.py:829} INFO - Processing file /opt/airflow/dags/02_batch_analytics.py for tasks to queue
+[2026-05-20T22:02:17.599+0000] {logging_mixin.py:154} INFO - [2026-05-20T22:02:17.598+0000] {dagbag.py:536} INFO - Filling up the DagBag from /opt/airflow/dags/02_batch_analytics.py
+[2026-05-20T22:02:17.614+0000] {processor.py:839} INFO - DAG(s) dict_keys(['batch_analytics']) retrieved from /opt/airflow/dags/02_batch_analytics.py
+[2026-05-20T22:02:17.643+0000] {logging_mixin.py:154} INFO - [2026-05-20T22:02:17.643+0000] {dag.py:2941} INFO - Sync 1 DAGs
+[2026-05-20T22:02:17.669+0000] {logging_mixin.py:154} INFO - [2026-05-20T22:02:17.669+0000] {dag.py:3722} INFO - Setting next_dagrun for batch_analytics to 2026-05-20T22:00:00+00:00, run_after=2026-05-20T23:00:00+00:00
+[2026-05-20T22:02:17.691+0000] {processor.py:179} INFO - Processing /opt/airflow/dags/02_batch_analytics.py took 0.097 seconds
+[2026-05-20T22:02:47.807+0000] {processor.py:157} INFO - Started process (PID=545) to work on /opt/airflow/dags/02_batch_analytics.py
+[2026-05-20T22:02:47.809+0000] {processor.py:829} INFO - Processing file /opt/airflow/dags/02_batch_analytics.py for tasks to queue
+[2026-05-20T22:02:47.809+0000] {logging_mixin.py:154} INFO - [2026-05-20T22:02:47.809+0000] {dagbag.py:536} INFO - Filling up the DagBag from /opt/airflow/dags/02_batch_analytics.py
+[2026-05-20T22:02:47.825+0000] {processor.py:839} INFO - DAG(s) dict_keys(['batch_analytics']) retrieved from /opt/airflow/dags/02_batch_analytics.py
+[2026-05-20T22:02:47.854+0000] {logging_mixin.py:154} INFO - [2026-05-20T22:02:47.854+0000] {dag.py:2941} INFO - Sync 1 DAGs
+[2026-05-20T22:02:47.882+0000] {logging_mixin.py:154} INFO - [2026-05-20T22:02:47.882+0000] {dag.py:3722} INFO - Setting next_dagrun for batch_analytics to 2026-05-20T22:00:00+00:00, run_after=2026-05-20T23:00:00+00:00
+[2026-05-20T22:02:47.902+0000] {processor.py:179} INFO - Processing /opt/airflow/dags/02_batch_analytics.py took 0.098 seconds
+[2026-05-20T22:03:18.021+0000] {processor.py:157} INFO - Started process (PID=555) to work on /opt/airflow/dags/02_batch_analytics.py
+[2026-05-20T22:03:18.023+0000] {processor.py:829} INFO - Processing file /opt/airflow/dags/02_batch_analytics.py for tasks to queue
+[2026-05-20T22:03:18.024+0000] {logging_mixin.py:154} INFO - [2026-05-20T22:03:18.024+0000] {dagbag.py:536} INFO - Filling up the DagBag from /opt/airflow/dags/02_batch_analytics.py
+[2026-05-20T22:03:18.048+0000] {processor.py:839} INFO - DAG(s) dict_keys(['batch_analytics']) retrieved from /opt/airflow/dags/02_batch_analytics.py
+[2026-05-20T22:03:18.089+0000] {logging_mixin.py:154} INFO - [2026-05-20T22:03:18.089+0000] {dag.py:2941} INFO - Sync 1 DAGs
+[2026-05-20T22:03:18.118+0000] {logging_mixin.py:154} INFO - [2026-05-20T22:03:18.117+0000] {dag.py:3722} INFO - Setting next_dagrun for batch_analytics to 2026-05-20T22:00:00+00:00, run_after=2026-05-20T23:00:00+00:00
+[2026-05-20T22:03:18.138+0000] {processor.py:179} INFO - Processing /opt/airflow/dags/02_batch_analytics.py took 0.119 seconds
+[2026-05-20T22:03:48.248+0000] {processor.py:157} INFO - Started process (PID=565) to work on /opt/airflow/dags/02_batch_analytics.py
+[2026-05-20T22:03:48.248+0000] {processor.py:829} INFO - Processing file /opt/airflow/dags/02_batch_analytics.py for tasks to queue
+[2026-05-20T22:03:48.249+0000] {logging_mixin.py:154} INFO - [2026-05-20T22:03:48.249+0000] {dagbag.py:536} INFO - Filling up the DagBag from /opt/airflow/dags/02_batch_analytics.py
+[2026-05-20T22:03:48.265+0000] {processor.py:839} INFO - DAG(s) dict_keys(['batch_analytics']) retrieved from /opt/airflow/dags/02_batch_analytics.py
+[2026-05-20T22:03:48.297+0000] {logging_mixin.py:154} INFO - [2026-05-20T22:03:48.297+0000] {dag.py:2941} INFO - Sync 1 DAGs
+[2026-05-20T22:03:48.325+0000] {logging_mixin.py:154} INFO - [2026-05-20T22:03:48.325+0000] {dag.py:3722} INFO - Setting next_dagrun for batch_analytics to 2026-05-20T22:00:00+00:00, run_after=2026-05-20T23:00:00+00:00
+[2026-05-20T22:03:48.346+0000] {processor.py:179} INFO - Processing /opt/airflow/dags/02_batch_analytics.py took 0.100 seconds
+[2026-05-20T22:04:18.462+0000] {processor.py:157} INFO - Started process (PID=575) to work on /opt/airflow/dags/02_batch_analytics.py
+[2026-05-20T22:04:18.464+0000] {processor.py:829} INFO - Processing file /opt/airflow/dags/02_batch_analytics.py for tasks to queue
+[2026-05-20T22:04:18.465+0000] {logging_mixin.py:154} INFO - [2026-05-20T22:04:18.465+0000] {dagbag.py:536} INFO - Filling up the DagBag from /opt/airflow/dags/02_batch_analytics.py
+[2026-05-20T22:04:18.483+0000] {processor.py:839} INFO - DAG(s) dict_keys(['batch_analytics']) retrieved from /opt/airflow/dags/02_batch_analytics.py
+[2026-05-20T22:04:18.515+0000] {logging_mixin.py:154} INFO - [2026-05-20T22:04:18.515+0000] {dag.py:2941} INFO - Sync 1 DAGs
+[2026-05-20T22:04:18.551+0000] {logging_mixin.py:154} INFO - [2026-05-20T22:04:18.550+0000] {dag.py:3722} INFO - Setting next_dagrun for batch_analytics to 2026-05-20T22:00:00+00:00, run_after=2026-05-20T23:00:00+00:00
+[2026-05-20T22:04:18.581+0000] {processor.py:179} INFO - Processing /opt/airflow/dags/02_batch_analytics.py took 0.121 seconds
+[2026-05-20T22:04:48.698+0000] {processor.py:157} INFO - Started process (PID=585) to work on /opt/airflow/dags/02_batch_analytics.py
+[2026-05-20T22:04:48.699+0000] {processor.py:829} INFO - Processing file /opt/airflow/dags/02_batch_analytics.py for tasks to queue
+[2026-05-20T22:04:48.700+0000] {logging_mixin.py:154} INFO - [2026-05-20T22:04:48.699+0000] {dagbag.py:536} INFO - Filling up the DagBag from /opt/airflow/dags/02_batch_analytics.py
+[2026-05-20T22:04:48.715+0000] {processor.py:839} INFO - DAG(s) dict_keys(['batch_analytics']) retrieved from /opt/airflow/dags/02_batch_analytics.py
+[2026-05-20T22:04:48.749+0000] {logging_mixin.py:154} INFO - [2026-05-20T22:04:48.748+0000] {dag.py:2941} INFO - Sync 1 DAGs
+[2026-05-20T22:04:48.778+0000] {logging_mixin.py:154} INFO - [2026-05-20T22:04:48.778+0000] {dag.py:3722} INFO - Setting next_dagrun for batch_analytics to 2026-05-20T22:00:00+00:00, run_after=2026-05-20T23:00:00+00:00
+[2026-05-20T22:04:48.800+0000] {processor.py:179} INFO - Processing /opt/airflow/dags/02_batch_analytics.py took 0.104 seconds
+[2026-05-20T22:05:18.916+0000] {processor.py:157} INFO - Started process (PID=600) to work on /opt/airflow/dags/02_batch_analytics.py
+[2026-05-20T22:05:18.917+0000] {processor.py:829} INFO - Processing file /opt/airflow/dags/02_batch_analytics.py for tasks to queue
+[2026-05-20T22:05:18.917+0000] {logging_mixin.py:154} INFO - [2026-05-20T22:05:18.917+0000] {dagbag.py:536} INFO - Filling up the DagBag from /opt/airflow/dags/02_batch_analytics.py
+[2026-05-20T22:05:18.931+0000] {processor.py:839} INFO - DAG(s) dict_keys(['batch_analytics']) retrieved from /opt/airflow/dags/02_batch_analytics.py
+[2026-05-20T22:05:18.959+0000] {logging_mixin.py:154} INFO - [2026-05-20T22:05:18.959+0000] {dag.py:2941} INFO - Sync 1 DAGs
+[2026-05-20T22:05:18.985+0000] {logging_mixin.py:154} INFO - [2026-05-20T22:05:18.985+0000] {dag.py:3722} INFO - Setting next_dagrun for batch_analytics to 2026-05-20T22:00:00+00:00, run_after=2026-05-20T23:00:00+00:00
+[2026-05-20T22:05:19.007+0000] {processor.py:179} INFO - Processing /opt/airflow/dags/02_batch_analytics.py took 0.095 seconds
+[2026-05-20T22:05:49.132+0000] {processor.py:157} INFO - Started process (PID=610) to work on /opt/airflow/dags/02_batch_analytics.py
+[2026-05-20T22:05:49.133+0000] {processor.py:829} INFO - Processing file /opt/airflow/dags/02_batch_analytics.py for tasks to queue
+[2026-05-20T22:05:49.134+0000] {logging_mixin.py:154} INFO - [2026-05-20T22:05:49.134+0000] {dagbag.py:536} INFO - Filling up the DagBag from /opt/airflow/dags/02_batch_analytics.py
+[2026-05-20T22:05:49.158+0000] {processor.py:839} INFO - DAG(s) dict_keys(['batch_analytics']) retrieved from /opt/airflow/dags/02_batch_analytics.py
+[2026-05-20T22:05:49.202+0000] {logging_mixin.py:154} INFO - [2026-05-20T22:05:49.202+0000] {dag.py:2941} INFO - Sync 1 DAGs
+[2026-05-20T22:05:49.245+0000] {logging_mixin.py:154} INFO - [2026-05-20T22:05:49.245+0000] {dag.py:3722} INFO - Setting next_dagrun for batch_analytics to 2026-05-20T22:00:00+00:00, run_after=2026-05-20T23:00:00+00:00
+[2026-05-20T22:05:49.272+0000] {processor.py:179} INFO - Processing /opt/airflow/dags/02_batch_analytics.py took 0.143 seconds
+[2026-05-20T22:06:19.391+0000] {processor.py:157} INFO - Started process (PID=620) to work on /opt/airflow/dags/02_batch_analytics.py
+[2026-05-20T22:06:19.392+0000] {processor.py:829} INFO - Processing file /opt/airflow/dags/02_batch_analytics.py for tasks to queue
+[2026-05-20T22:06:19.393+0000] {logging_mixin.py:154} INFO - [2026-05-20T22:06:19.393+0000] {dagbag.py:536} INFO - Filling up the DagBag from /opt/airflow/dags/02_batch_analytics.py
+[2026-05-20T22:06:19.407+0000] {processor.py:839} INFO - DAG(s) dict_keys(['batch_analytics']) retrieved from /opt/airflow/dags/02_batch_analytics.py
+[2026-05-20T22:06:19.436+0000] {logging_mixin.py:154} INFO - [2026-05-20T22:06:19.436+0000] {dag.py:2941} INFO - Sync 1 DAGs
+[2026-05-20T22:06:19.464+0000] {logging_mixin.py:154} INFO - [2026-05-20T22:06:19.464+0000] {dag.py:3722} INFO - Setting next_dagrun for batch_analytics to 2026-05-20T22:00:00+00:00, run_after=2026-05-20T23:00:00+00:00
+[2026-05-20T22:06:19.486+0000] {processor.py:179} INFO - Processing /opt/airflow/dags/02_batch_analytics.py took 0.098 seconds
+[2026-05-20T22:06:49.601+0000] {processor.py:157} INFO - Started process (PID=630) to work on /opt/airflow/dags/02_batch_analytics.py
+[2026-05-20T22:06:49.602+0000] {processor.py:829} INFO - Processing file /opt/airflow/dags/02_batch_analytics.py for tasks to queue
+[2026-05-20T22:06:49.603+0000] {logging_mixin.py:154} INFO - [2026-05-20T22:06:49.602+0000] {dagbag.py:536} INFO - Filling up the DagBag from /opt/airflow/dags/02_batch_analytics.py
+[2026-05-20T22:06:49.617+0000] {processor.py:839} INFO - DAG(s) dict_keys(['batch_analytics']) retrieved from /opt/airflow/dags/02_batch_analytics.py
+[2026-05-20T22:06:49.645+0000] {logging_mixin.py:154} INFO - [2026-05-20T22:06:49.644+0000] {dag.py:2941} INFO - Sync 1 DAGs
+[2026-05-20T22:06:49.670+0000] {logging_mixin.py:154} INFO - [2026-05-20T22:06:49.670+0000] {dag.py:3722} INFO - Setting next_dagrun for batch_analytics to 2026-05-20T22:00:00+00:00, run_after=2026-05-20T23:00:00+00:00
+[2026-05-20T22:06:49.694+0000] {processor.py:179} INFO - Processing /opt/airflow/dags/02_batch_analytics.py took 0.096 seconds
+[2026-05-20T22:07:19.812+0000] {processor.py:157} INFO - Started process (PID=640) to work on /opt/airflow/dags/02_batch_analytics.py
+[2026-05-20T22:07:19.814+0000] {processor.py:829} INFO - Processing file /opt/airflow/dags/02_batch_analytics.py for tasks to queue
+[2026-05-20T22:07:19.815+0000] {logging_mixin.py:154} INFO - [2026-05-20T22:07:19.815+0000] {dagbag.py:536} INFO - Filling up the DagBag from /opt/airflow/dags/02_batch_analytics.py
+[2026-05-20T22:07:19.829+0000] {processor.py:839} INFO - DAG(s) dict_keys(['batch_analytics']) retrieved from /opt/airflow/dags/02_batch_analytics.py
+[2026-05-20T22:07:19.859+0000] {logging_mixin.py:154} INFO - [2026-05-20T22:07:19.859+0000] {dag.py:2941} INFO - Sync 1 DAGs
+[2026-05-20T22:07:19.888+0000] {logging_mixin.py:154} INFO - [2026-05-20T22:07:19.887+0000] {dag.py:3722} INFO - Setting next_dagrun for batch_analytics to 2026-05-20T22:00:00+00:00, run_after=2026-05-20T23:00:00+00:00
+[2026-05-20T22:07:19.908+0000] {processor.py:179} INFO - Processing /opt/airflow/dags/02_batch_analytics.py took 0.098 seconds
+[2026-05-20T22:07:50.029+0000] {processor.py:157} INFO - Started process (PID=650) to work on /opt/airflow/dags/02_batch_analytics.py
+[2026-05-20T22:07:50.030+0000] {processor.py:829} INFO - Processing file /opt/airflow/dags/02_batch_analytics.py for tasks to queue
+[2026-05-20T22:07:50.031+0000] {logging_mixin.py:154} INFO - [2026-05-20T22:07:50.031+0000] {dagbag.py:536} INFO - Filling up the DagBag from /opt/airflow/dags/02_batch_analytics.py
+[2026-05-20T22:07:50.054+0000] {processor.py:839} INFO - DAG(s) dict_keys(['batch_analytics']) retrieved from /opt/airflow/dags/02_batch_analytics.py
+[2026-05-20T22:07:50.087+0000] {logging_mixin.py:154} INFO - [2026-05-20T22:07:50.087+0000] {dag.py:2941} INFO - Sync 1 DAGs
+[2026-05-20T22:07:50.122+0000] {logging_mixin.py:154} INFO - [2026-05-20T22:07:50.122+0000] {dag.py:3722} INFO - Setting next_dagrun for batch_analytics to 2026-05-20T22:00:00+00:00, run_after=2026-05-20T23:00:00+00:00
+[2026-05-20T22:07:50.154+0000] {processor.py:179} INFO - Processing /opt/airflow/dags/02_batch_analytics.py took 0.128 seconds
