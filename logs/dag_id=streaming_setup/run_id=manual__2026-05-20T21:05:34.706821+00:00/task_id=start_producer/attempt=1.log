@@ -1,0 +1,21 @@
+[2026-05-20T21:05:43.022+0000] {taskinstance.py:1159} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: streaming_setup.start_producer manual__2026-05-20T21:05:34.706821+00:00 [queued]>
+[2026-05-20T21:05:43.031+0000] {taskinstance.py:1159} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: streaming_setup.start_producer manual__2026-05-20T21:05:34.706821+00:00 [queued]>
+[2026-05-20T21:05:43.032+0000] {taskinstance.py:1361} INFO - Starting attempt 1 of 3
+[2026-05-20T21:05:43.047+0000] {taskinstance.py:1382} INFO - Executing <Task(BashOperator): start_producer> on 2026-05-20 21:05:34.706821+00:00
+[2026-05-20T21:05:43.053+0000] {standard_task_runner.py:57} INFO - Started process 496 to run task
+[2026-05-20T21:05:43.055+0000] {standard_task_runner.py:84} INFO - Running: ['***', 'tasks', 'run', 'streaming_setup', 'start_producer', 'manual__2026-05-20T21:05:34.706821+00:00', '--job-id', '6', '--raw', '--subdir', 'DAGS_FOLDER/01_streaming_setup.py', '--cfg-path', '/tmp/tmpzkls_95p']
+[2026-05-20T21:05:43.058+0000] {standard_task_runner.py:85} INFO - Job 6: Subtask start_producer
+[2026-05-20T21:05:43.072+0000] {logging_mixin.py:154} WARNING - /home/***/.local/lib/python3.11/site-packages/***/settings.py:195 DeprecationWarning: The sql_alchemy_conn option in [core] has been moved to the sql_alchemy_conn option in [database] - the old setting has been used, but please update your config.
+[2026-05-20T21:05:43.110+0000] {task_command.py:416} INFO - Running <TaskInstance: streaming_setup.start_producer manual__2026-05-20T21:05:34.706821+00:00 [running]> on host 48382805ecee
+[2026-05-20T21:05:43.201+0000] {taskinstance.py:1662} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering-team' AIRFLOW_CTX_DAG_ID='streaming_setup' AIRFLOW_CTX_TASK_ID='start_producer' AIRFLOW_CTX_EXECUTION_DATE='2026-05-20T21:05:34.706821+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-05-20T21:05:34.706821+00:00'
+[2026-05-20T21:05:43.202+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2026-05-20T21:05:43.202+0000] {subprocess.py:75} INFO - Running command: ['/bin/bash', '-c', '\n            echo "Starting Financial Data Producer..."\n            # Start producer in background\n            python /opt/***/scripts/producer.py > /tmp/producer.log 2>&1 &\n            PRODUCER_PID=$!\n            echo "Producer started with PID: $PRODUCER_PID"\n            sleep 3\n            echo "Verifying producer is generating data..."\n            tail -n 5 /tmp/producer.log\n        ']
+[2026-05-20T21:05:43.215+0000] {subprocess.py:86} INFO - Output:
+[2026-05-20T21:05:43.216+0000] {subprocess.py:93} INFO - Starting Financial Data Producer...
+[2026-05-20T21:05:43.217+0000] {subprocess.py:93} INFO - Producer started with PID: 498
+[2026-05-20T21:05:46.219+0000] {subprocess.py:93} INFO - Verifying producer is generating data...
+[2026-05-20T21:05:46.223+0000] {subprocess.py:93} INFO - python: can't open file '/opt/***/scripts/producer.py': [Errno 13] Permission denied
+[2026-05-20T21:05:46.223+0000] {subprocess.py:97} INFO - Command exited with return code 0
+[2026-05-20T21:05:46.250+0000] {taskinstance.py:1400} INFO - Marking task as SUCCESS. dag_id=streaming_setup, task_id=start_producer, execution_date=20260520T210534, start_date=20260520T210543, end_date=20260520T210546
+[2026-05-20T21:05:46.276+0000] {local_task_job_runner.py:228} INFO - Task exited with return code 0
+[2026-05-20T21:05:46.310+0000] {taskinstance.py:2778} INFO - 1 downstream tasks scheduled from follow-on schedule check

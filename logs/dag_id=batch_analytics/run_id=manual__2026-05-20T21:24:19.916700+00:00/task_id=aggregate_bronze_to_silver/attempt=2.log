@@ -1,0 +1,26 @@
+[2026-05-20T21:29:25.832+0000] {taskinstance.py:1159} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: batch_analytics.aggregate_bronze_to_silver manual__2026-05-20T21:24:19.916700+00:00 [queued]>
+[2026-05-20T21:29:25.840+0000] {taskinstance.py:1159} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: batch_analytics.aggregate_bronze_to_silver manual__2026-05-20T21:24:19.916700+00:00 [queued]>
+[2026-05-20T21:29:25.841+0000] {taskinstance.py:1361} INFO - Starting attempt 2 of 3
+[2026-05-20T21:29:25.854+0000] {taskinstance.py:1382} INFO - Executing <Task(BashOperator): aggregate_bronze_to_silver> on 2026-05-20 21:24:19.916700+00:00
+[2026-05-20T21:29:25.859+0000] {standard_task_runner.py:57} INFO - Started process 1276 to run task
+[2026-05-20T21:29:25.861+0000] {standard_task_runner.py:84} INFO - Running: ['***', 'tasks', 'run', 'batch_analytics', 'aggregate_bronze_to_silver', 'manual__2026-05-20T21:24:19.916700+00:00', '--job-id', '34', '--raw', '--subdir', 'DAGS_FOLDER/02_batch_analytics.py', '--cfg-path', '/tmp/tmp0_7r283g']
+[2026-05-20T21:29:25.863+0000] {standard_task_runner.py:85} INFO - Job 34: Subtask aggregate_bronze_to_silver
+[2026-05-20T21:29:25.875+0000] {logging_mixin.py:154} WARNING - /home/***/.local/lib/python3.11/site-packages/***/settings.py:195 DeprecationWarning: The sql_alchemy_conn option in [core] has been moved to the sql_alchemy_conn option in [database] - the old setting has been used, but please update your config.
+[2026-05-20T21:29:25.906+0000] {task_command.py:416} INFO - Running <TaskInstance: batch_analytics.aggregate_bronze_to_silver manual__2026-05-20T21:24:19.916700+00:00 [running]> on host 48382805ecee
+[2026-05-20T21:29:25.976+0000] {taskinstance.py:1662} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering-team' AIRFLOW_CTX_DAG_ID='batch_analytics' AIRFLOW_CTX_TASK_ID='aggregate_bronze_to_silver' AIRFLOW_CTX_EXECUTION_DATE='2026-05-20T21:24:19.916700+00:00' AIRFLOW_CTX_TRY_NUMBER='2' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-05-20T21:24:19.916700+00:00'
+[2026-05-20T21:29:25.977+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2026-05-20T21:29:25.977+0000] {subprocess.py:75} INFO - Running command: ['/bin/bash', '-c', '\n            echo "Starting Bronze → Silver aggregation..."\n            spark-submit                 --master spark://spark-master:7077                 --deploy-mode client                 --name "AggBronzeToSilver"                 --total-executor-cores 2                 --executor-memory 1g                 /opt/***/scripts/aggregate_bronze_silver.py > /tmp/agg_bs.log 2>&1\n            \n            if [ $? -eq 0 ]; then\n                echo "✅ Bronze → Silver aggregation completed"\n                echo "Sample output:"\n                tail -n 5 /tmp/agg_bs.log\n            else\n                echo "❌ Aggregation failed!"\n                cat /tmp/agg_bs.log\n                exit 1\n            fi\n        ']
+[2026-05-20T21:29:25.989+0000] {subprocess.py:86} INFO - Output:
+[2026-05-20T21:29:25.991+0000] {subprocess.py:93} INFO - Starting Bronze → Silver aggregation...
+[2026-05-20T21:29:25.991+0000] {subprocess.py:93} INFO - ❌ Aggregation failed!
+[2026-05-20T21:29:25.993+0000] {subprocess.py:93} INFO - /bin/bash: line 3: spark-submit: command not found
+[2026-05-20T21:29:25.993+0000] {subprocess.py:97} INFO - Command exited with return code 1
+[2026-05-20T21:29:26.004+0000] {taskinstance.py:1937} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/operators/bash.py", line 210, in execute
+    raise AirflowException(
+airflow.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 1.
+[2026-05-20T21:29:26.007+0000] {taskinstance.py:1400} INFO - Marking task as UP_FOR_RETRY. dag_id=batch_analytics, task_id=aggregate_bronze_to_silver, execution_date=20260520T212419, start_date=20260520T212925, end_date=20260520T212926
+[2026-05-20T21:29:26.019+0000] {standard_task_runner.py:104} ERROR - Failed to execute job 34 for task aggregate_bronze_to_silver (Bash command failed. The command returned a non-zero exit code 1.; 1276)
+[2026-05-20T21:29:26.033+0000] {local_task_job_runner.py:228} INFO - Task exited with return code 1
+[2026-05-20T21:29:26.056+0000] {taskinstance.py:2778} INFO - 0 downstream tasks scheduled from follow-on schedule check

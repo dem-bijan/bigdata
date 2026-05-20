@@ -1,0 +1,15 @@
+[2026-05-20T21:05:42.560+0000] {taskinstance.py:1159} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: streaming_setup.verify_spark_ready manual__2026-05-20T21:05:34.706821+00:00 [queued]>
+[2026-05-20T21:05:42.572+0000] {taskinstance.py:1159} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: streaming_setup.verify_spark_ready manual__2026-05-20T21:05:34.706821+00:00 [queued]>
+[2026-05-20T21:05:42.572+0000] {taskinstance.py:1361} INFO - Starting attempt 1 of 3
+[2026-05-20T21:05:42.585+0000] {taskinstance.py:1382} INFO - Executing <Task(PythonOperator): verify_spark_ready> on 2026-05-20 21:05:34.706821+00:00
+[2026-05-20T21:05:42.591+0000] {standard_task_runner.py:57} INFO - Started process 494 to run task
+[2026-05-20T21:05:42.593+0000] {standard_task_runner.py:84} INFO - Running: ['***', 'tasks', 'run', 'streaming_setup', 'verify_spark_ready', 'manual__2026-05-20T21:05:34.706821+00:00', '--job-id', '4', '--raw', '--subdir', 'DAGS_FOLDER/01_streaming_setup.py', '--cfg-path', '/tmp/tmpjyz9k71y']
+[2026-05-20T21:05:42.595+0000] {standard_task_runner.py:85} INFO - Job 4: Subtask verify_spark_ready
+[2026-05-20T21:05:42.611+0000] {logging_mixin.py:154} WARNING - /home/***/.local/lib/python3.11/site-packages/***/settings.py:195 DeprecationWarning: The sql_alchemy_conn option in [core] has been moved to the sql_alchemy_conn option in [database] - the old setting has been used, but please update your config.
+[2026-05-20T21:05:42.652+0000] {task_command.py:416} INFO - Running <TaskInstance: streaming_setup.verify_spark_ready manual__2026-05-20T21:05:34.706821+00:00 [running]> on host 48382805ecee
+[2026-05-20T21:05:42.744+0000] {taskinstance.py:1662} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='data-engineering-team' AIRFLOW_CTX_DAG_ID='streaming_setup' AIRFLOW_CTX_TASK_ID='verify_spark_ready' AIRFLOW_CTX_EXECUTION_DATE='2026-05-20T21:05:34.706821+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-05-20T21:05:34.706821+00:00'
+[2026-05-20T21:05:42.745+0000] {logging_mixin.py:154} INFO - ✅ Spark Master is ready on port 7077
+[2026-05-20T21:05:42.746+0000] {python.py:194} INFO - Done. Returned value was: True
+[2026-05-20T21:05:42.780+0000] {taskinstance.py:1400} INFO - Marking task as SUCCESS. dag_id=streaming_setup, task_id=verify_spark_ready, execution_date=20260520T210534, start_date=20260520T210542, end_date=20260520T210542
+[2026-05-20T21:05:42.805+0000] {local_task_job_runner.py:228} INFO - Task exited with return code 0
+[2026-05-20T21:05:42.858+0000] {taskinstance.py:2778} INFO - 0 downstream tasks scheduled from follow-on schedule check
