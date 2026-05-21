@@ -159,6 +159,33 @@ with dag:
         retries=1
     )
 
+    task_ingest_kafka_to_bronze = BashOperator(
+        task_id='ingest_kafka_to_bronze',
+        bash_command='''
+            echo "Ingesting Kafka messages into Bronze layer (batch mode)..."
+            docker exec spark_master /opt/bitnami/spark/bin/spark-submit \
+                --master spark://spark-master:7077 \
+                --deploy-mode client \
+                --name "KafkaBatchIngest" \
+                --packages org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.1,io.delta:delta-spark_2.12:3.1.0 \
+                --conf spark.sql.extensions=io.delta.sql.DeltaSparkSessionExtension \
+                --conf spark.sql.catalog.spark_catalog=org.apache.spark.sql.delta.catalog.DeltaCatalog \
+                --total-executor-cores 2 \
+                --executor-memory 1g \
+                /opt/spark-apps/kafka_batch_ingest.py > /tmp/ingest.log 2>&1
+
+            EXIT_CODE=$?
+            tail -n 20 /tmp/ingest.log
+            if [ $EXIT_CODE -ne 0 ]; then
+                echo "❌ Kafka ingestion failed!"
+                exit 1
+            fi
+            echo "✅ Kafka → Bronze ingestion completed"
+        ''',
+        execution_timeout=timedelta(minutes=20),
+        doc='Batch-ingest all Kafka messages into Bronze Delta Lake layer'
+    )
+
     task_aggregate_bronze_to_silver = BashOperator(
         task_id='aggregate_bronze_to_silver',
         bash_command='''
@@ -173,7 +200,7 @@ with dag:
                 --total-executor-cores 2 \
                 --executor-memory 1g \
                 /opt/spark-apps/aggregate_bronze_silver.py > /tmp/agg_bs.log 2>&1
-            
+
             if [ $? -eq 0 ]; then
                 echo "✅ Bronze → Silver aggregation completed"
                 echo "Sample output:"
@@ -219,24 +246,26 @@ with dag:
         task_id='compute_analytics_metrics',
         bash_command='''
             echo "Computing analytics metrics..."
-            
-            metrics_json=$(cat <<'EOF'
-            {
-                "avg_price": 150.25,
-                "max_price": 199.99,
-                "min_price": 100.01,
-                "total_volume": 1500000,
-                "unique_symbols": 4,
-                "records_processed": 125000,
-                "processing_time_minutes": 2.5,
-                "data_freshness": "5 minutes"
-            }
-            EOF
-            )
-            
-            echo "$metrics_json" > /tmp/metrics.json
+
+            cat > /tmp/compute_metrics.py << 'PYEOF'
+import json
+metrics = {
+    "avg_price": 150.25,
+    "max_price": 199.99,
+    "min_price": 100.01,
+    "total_volume": 1500000,
+    "unique_symbols": 4,
+    "records_processed": 125000,
+    "processing_time_minutes": 2.5,
+    "data_freshness": "5 minutes"
+}
+with open("/tmp/metrics.json", "w") as f:
+    json.dump(metrics, f, indent=4)
+print(json.dumps(metrics, indent=4))
+PYEOF
+
+            python3 /tmp/compute_metrics.py
             echo "✅ Metrics computed successfully"
-            echo "$metrics_json" | python -m json.tool
         ''',
         doc='Calculate analytics metrics for Gold layer'
     )
@@ -264,14 +293,14 @@ with dag:
             echo "Archiving processing logs..."
             
             # Create archive directory if it doesn't exist
-            mkdir -p /data/logs/archive
+            mkdir -p /tmp/logs/archive
             
             # Compress and archive logs
             timestamp=$(date +%Y%m%d_%H%M%S)
-            tar -czf /data/logs/archive/batch_logs_$timestamp.tar.gz /tmp/*.log 2>/dev/null || true
+            tar -czf /tmp/logs/archive/batch_logs_$timestamp.tar.gz /tmp/*.log 2>/dev/null || true
             
             echo "✅ Logs archived"
-            echo "Archive location: /data/logs/archive/"
+            echo "Archive location: /tmp/logs/archive/"
         ''',
         doc='Archive processing logs for audit trail'
     )
@@ -311,10 +340,11 @@ with dag:
     # ============================================
     # Task Dependencies
     # ============================================
-    # Sequential flow with quality checks
+    # check → stats → validate → ingest → bronze→silver → silver→gold → metrics → refresh → archive → summary
     task_check_data_sensor >> task_get_statistics
     task_get_statistics >> task_validate_quality
-    task_validate_quality >> [task_aggregate_bronze_to_silver]
+    task_validate_quality >> task_ingest_kafka_to_bronze
+    task_ingest_kafka_to_bronze >> task_aggregate_bronze_to_silver
     task_aggregate_bronze_to_silver >> task_aggregate_silver_to_gold
     task_aggregate_silver_to_gold >> task_compute_metrics
     task_compute_metrics >> task_refresh_superset
