@@ -20,7 +20,7 @@ logger = logging.getLogger(__name__)
 # ============================================
 # Configuration
 # ============================================
-KAFKA_BOOTSTRAP_SERVERS = "kafka:9092"
+KAFKA_BOOTSTRAP_SERVERS = "kafka:29092"
 KAFKA_TOPIC = "financial_data"
 CHECKPOINT_LOCATION = "/tmp/spark_checkpoint"
 OUTPUT_PATH_BRONZE = "/data/bronze/financial_data"
@@ -162,7 +162,7 @@ def write_to_delta_lake(df):
     query = df \
         .writeStream \
         .format("delta") \
-        .mode("append") \
+        .outputMode("append") \
         .option("checkpointLocation", CHECKPOINT_LOCATION) \
         .option("path", OUTPUT_PATH_BRONZE) \
         .trigger(processingTime="30 seconds") \

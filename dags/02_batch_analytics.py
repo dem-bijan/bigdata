@@ -54,7 +54,7 @@ def check_new_data_available():
     try:
         # Connect to Kafka to verify it's still running
         sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-        result = sock.connect_ex(('kafka', 9092))
+        result = sock.connect_ex(('kafka', 29092))
         sock.close()
         
         if result != 0:
@@ -163,13 +163,16 @@ with dag:
         task_id='aggregate_bronze_to_silver',
         bash_command='''
             echo "Starting Bronze → Silver aggregation..."
-            spark-submit \
+            docker exec spark_master /opt/bitnami/spark/bin/spark-submit \
                 --master spark://spark-master:7077 \
                 --deploy-mode client \
                 --name "AggBronzeToSilver" \
+                --packages io.delta:delta-spark_2.12:3.1.0 \
+                --conf spark.sql.extensions=io.delta.sql.DeltaSparkSessionExtension \
+                --conf spark.sql.catalog.spark_catalog=org.apache.spark.sql.delta.catalog.DeltaCatalog \
                 --total-executor-cores 2 \
                 --executor-memory 1g \
-                /opt/airflow/scripts/aggregate_bronze_silver.py > /tmp/agg_bs.log 2>&1
+                /opt/spark-apps/aggregate_bronze_silver.py > /tmp/agg_bs.log 2>&1
             
             if [ $? -eq 0 ]; then
                 echo "✅ Bronze → Silver aggregation completed"
@@ -188,13 +191,16 @@ with dag:
         task_id='aggregate_silver_to_gold',
         bash_command='''
             echo "Starting Silver → Gold aggregation..."
-            spark-submit \
+            docker exec spark_master /opt/bitnami/spark/bin/spark-submit \
                 --master spark://spark-master:7077 \
                 --deploy-mode client \
                 --name "AggSilverToGold" \
+                --packages io.delta:delta-spark_2.12:3.1.0,org.postgresql:postgresql:42.7.3 \
+                --conf spark.sql.extensions=io.delta.sql.DeltaSparkSessionExtension \
+                --conf spark.sql.catalog.spark_catalog=org.apache.spark.sql.delta.catalog.DeltaCatalog \
                 --total-executor-cores 2 \
                 --executor-memory 1g \
-                /opt/airflow/scripts/aggregate_silver_gold.py > /tmp/agg_sg.log 2>&1
+                /opt/spark-apps/aggregate_silver_gold.py > /tmp/agg_sg.log 2>&1
             
             if [ $? -eq 0 ]; then
                 echo "✅ Silver → Gold aggregation completed"

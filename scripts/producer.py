@@ -24,7 +24,7 @@ logger = logging.getLogger(__name__)
 # ============================================
 # Configuration
 # ============================================
-KAFKA_BOOTSTRAP_SERVERS = ['kafka:9092']
+KAFKA_BOOTSTRAP_SERVERS = ['kafka:29092']
 KAFKA_TOPIC = 'financial_data'
 MESSAGE_INTERVAL = 5  # Send data every 5 seconds
 

@@ -84,31 +84,40 @@ def main():
             .withColumn("layer", lit("gold")) \
             .withColumn("aggregation_type", lit("summary"))
         
-        # Union all aggregations
-        logger.info("🔗 Combining all aggregations...")
-        gold_df = hourly_agg.union(daily_agg.withColumn("hour", col("day"))) \
-            .union(symbol_summary.withColumn("hour", current_timestamp()))
-        
-        # Add metadata
-        gold_df = gold_df \
-            .withColumn("transformation_timestamp", current_timestamp()) \
-            .withColumn("data_quality_score", lit(0.98))
-        
-        # Write to Gold layer
-        logger.info("💾 Writing to Gold layer...")
-        gold_df.write \
-            .format("delta") \
-            .mode("append") \
-            .option("mergeSchema", "true") \
-            .save("/data/gold/financial_data")
+        # Write each aggregation separately (avoid UNION schema mismatch)
+        logger.info("💾 Writing hourly aggregation to Gold (Delta)...")
+        hourly_agg.write.format("delta").mode("append") \
+            .option("mergeSchema", "true").save("/data/gold/hourly")
+
+        logger.info("💾 Writing daily aggregation to Gold (Delta)...")
+        daily_agg.write.format("delta").mode("append") \
+            .option("mergeSchema", "true").save("/data/gold/daily")
+
+        logger.info("💾 Writing symbol summary to Gold (Delta)...")
+        symbol_summary.write.format("delta").mode("overwrite") \
+            .option("mergeSchema", "true").save("/data/gold/symbol_summary")
+
+        # Use symbol_summary as gold_df for Postgres export
+        gold_df = symbol_summary
         
         final_count = gold_df.count()
-        logger.info(f"✅ Wrote {final_count} aggregated records to Gold")
+        logger.info(f"✅ Wrote {final_count} symbol aggregations to Gold (Delta)")
         
+        # Export to PostgreSQL for Superset visualisation
+        logger.info("💾 Exporting Gold layer to PostgreSQL for Superset...")
+        pg_url = "jdbc:postgresql://postgres_airflow:5432/airflow"
+        pg_props = {
+            "user": "airflow",
+            "password": "airflow",
+            "driver": "org.postgresql.Driver"
+        }
+        gold_df.write.jdbc(url=pg_url, table="gold_financial_data", mode="overwrite", properties=pg_props)
+        logger.info("✅ Gold data exported to PostgreSQL table 'gold_financial_data'")
+
         # Print sample statistics
         logger.info("\n📊 SAMPLE GOLD LAYER DATA:")
-        gold_df.limit(10).show(truncate=False)
-        
+        gold_df.show(truncate=False)
+
         logger.info("="*60)
         logger.info("✅ SILVER → GOLD TRANSFORMATION COMPLETED")
         logger.info("="*60)

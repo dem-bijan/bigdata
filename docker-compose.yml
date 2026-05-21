@@ -119,6 +119,7 @@ services:
       - ./scripts:/opt/airflow/scripts
       - ./logs:/opt/airflow/logs
       - ./config:/opt/airflow/config
+      - /var/run/docker.sock:/var/run/docker.sock
     command: airflow scheduler
     restart: unless-stopped
 
@@ -138,6 +139,7 @@ services:
       - "6066:6066" # REST API
     volumes:
       - ./scripts:/opt/spark-apps
+      - spark_data:/data
 
   # ============================================
   # Spark Worker
@@ -158,6 +160,7 @@ services:
       - "8889:8081"
     volumes:
       - ./scripts:/opt/spark-apps
+      - spark_data:/data
 
   # ============================================
   # MinIO - S3-compatible storage (for DeltaLake)
@@ -253,3 +256,4 @@ volumes:
   minio_data:
   hadoop_namenode:
   hadoop_datanode:
+  spark_data:
